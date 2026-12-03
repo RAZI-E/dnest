@@ -1,43 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #12163A;
-  --color-midnight-deep: #0D102D;
-  --color-gold: #C8A04A;
-  --color-gold-hover: #B68F3C;
-  --color-gold-light: #DFBA67;
-  --color-cocoa: #3B2218;
-  --color-cocoa-muted: #6C5147;
-  --color-cocoa-light: #8E7166;
-  --color-paper: #F6F3EE;
-  --color-paper-card: #FFFFFF;
-  --color-paper-subtle: #ECE8E1;
+  --color-zblack: #101114;
+  --color-navy: #183A63;
+  --color-navy-hover: #1E497D;
+  --color-ivory: #F5F0E8;
+  --color-cocoa: #542D29;
+  --color-pure-white: #FFFFFF;
+  --color-soft-blue: #DCE7F2;
 
-  --color-amber-roasted: #B9772E;
-  --color-amber-tint: #FBF5EE;
-
-  --color-rose-gulkand: #B4506A;
-  --color-rose-tint: #FAF0F3;
-
-  --color-berry-mix: #7A2E4D;
-  --color-berry-tint: #F8EEF2;
-
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-instrument), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial: var(--font-playfair), Georgia, serif;
 }
 
 :root {
-  --background: #F6F3EE;
-  --foreground: #3B2218;
-  --primary: #12163A;
+  --background: #F5F0E8;
+  --foreground: #101114;
+  --primary: #183A63;
   --primary-foreground: #FFFFFF;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 4.5rem;
-  background-color: #F6F3EE;
-  color: #3B2218;
+  background-color: #F5F0E8;
+  color: #101114;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,8 +35,8 @@ html {
 }
 
 body {
-  background-color: #F6F3EE;
-  color: #3B2218;
+  background-color: #F5F0E8;
+  color: #101114;
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
@@ -56,13 +44,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Confident Fraunces Headlines */
+/* Modern, confident DM Sans headlines */
 .font-display {
   font-family: var(--font-display);
-  font-feature-settings: "opsz" 72;
-  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+/* Expressive, indulgent Playfair Display — used sparingly */
+.font-editorial {
+  font-family: var(--font-editorial);
   letter-spacing: -0.02em;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 /* Tabular figures for prices */
@@ -95,19 +88,52 @@ body {
   }
 }
 
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes hero-bg-drift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  33% {
+    transform: scale(1.075) translate3d(-1.2%, -1%, 0);
+  }
+  66% {
+    transform: scale(1.055) translate3d(0.8%, -1.5%, 0);
+  }
+}
+
 .animate-hero-jar {
-  animation: hero-jar-entrance 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-jar-entrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-hero-text {
-  animation: hero-text-entrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-text-entrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-hero-bg {
+  animation: hero-bg-drift 16s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-jar,
-  .animate-hero-text {
+  .animate-hero-text,
+  .animate-float-slow,
+  .animate-hero-bg {
     animation: none;
     opacity: 1;
     transform: none;
+    will-change: auto;
   }
 }

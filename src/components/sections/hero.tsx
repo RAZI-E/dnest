@@ -1,91 +1,150 @@
+"use client";
+
 import Image from "next/image";
-import { MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { formatINR, products } from "@/lib/products";
-import { site } from "@/lib/site";
+import { MeltingChocolateButton } from "@/components/ui/melting-chocolate-button";
+import { homepageCopy } from "@/lib/homepage-copy";
 
 export function Hero() {
-  const { price, weight } = products[0];
+  const { hero } = homepageCopy;
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setParallax({ x: nx * -14, y: ny * -10 });
+  };
 
   return (
     <section
       id="top"
-      className="relative overflow-visible bg-[#12163A] text-[#F6F3EE] pt-6 pb-12 sm:pt-16 sm:pb-24 lg:pt-24 lg:pb-32 border-b border-[#C8A04A]/20"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setParallax({ x: 0, y: 0 })}
+      className="relative overflow-hidden bg-[#101114] text-[#F5F0E8] min-h-[86svh] flex items-end md:bg-[#F5F0E8] md:text-[#101114] md:min-h-[calc(100svh-104px)] md:items-center"
     >
-      <div className="relative mx-auto flex flex-col md:grid md:grid-cols-[1.15fr_0.85fr] items-center gap-6 sm:gap-10 lg:gap-16 px-5 sm:px-6 max-w-6xl">
-        {/* Mobile: Jar Comes First (order-1 on mobile, order-2 on desktop) */}
-        <div className="order-1 md:order-2 animate-hero-jar relative mx-auto w-full max-w-[220px] sm:max-w-[360px] lg:max-w-[460px] flex justify-center">
-          {/* Soft gold radial glow behind the jar */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -inset-x-6 -inset-y-6 rounded-full bg-[radial-gradient(circle_at_center,rgba(200,160,74,0.22)_0%,transparent_70%)] blur-2xl"
-          />
-
-          {/* Hero Jar with Priority and Responsive Sizing */}
-          <div className="relative z-20 md:-mb-24 flex items-center justify-center">
+      {/* Mobile Full-Bleed Vertical Craving Backdrop (< md) */}
+      <div
+        data-hero-visual
+        aria-hidden
+        className="pointer-events-none absolute inset-0 overflow-hidden md:hidden"
+      >
+        <div data-hero-parallax className="relative -top-[10%] h-[120%] w-full">
+          <div className="animate-hero-bg relative h-full w-full">
             <Image
-              src="/images/peanut.png"
-              alt="D'nest 500g handcrafted chocolate jar"
-              width={480}
-              height={480}
+              src="/images/hero-mobile-craving.jpg"
+              alt=""
+              fill
               priority
-              sizes="(max-width: 640px) 220px, (max-width: 1024px) 360px, 460px"
-              className="h-auto w-full object-contain drop-shadow-[0_20px_32px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:scale-[1.02]"
+              sizes="100vw"
+              className="object-cover object-top"
             />
           </div>
         </div>
+        {/* Subtle top vignette + rich bottom scrim for crisp white/ivory typography */}
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#101114]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#101114] via-[#101114]/80 via-40% to-transparent" />
+      </div>
 
-        {/* Headline, Copy, Price, CTA (order-2 on mobile, order-1 on desktop) */}
-        <div className="order-2 md:order-1 animate-hero-text text-left w-full">
-          <h1 className="font-display text-[clamp(2.35rem,8.5vw,3rem)] md:text-[clamp(3.25rem,5.5vw,5.25rem)] font-medium text-[#F6F3EE] leading-[1.05] tracking-[-0.02em]">
-            Chocolates made with love
-          </h1>
+      {/* Desktop Full-Bleed Chocolate Splash Backdrop (>= md) */}
+      <div
+        data-hero-visual
+        aria-hidden
+        className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block"
+      >
+        <div data-hero-parallax className="relative -top-[10%] h-[120%] w-full">
+          <div
+            style={{
+              transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)`,
+            }}
+            className="relative h-full w-full transition-transform duration-300 ease-out"
+          >
+            <div className="animate-hero-bg relative h-full w-full">
+              <Image
+                src="/images/hero-masterpiece.jpg"
+                alt=""
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-right"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F5F0E8] via-[#F5F0E8]/80 via-44% to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F5F0E8] to-transparent" />
+      </div>
 
-          <p className="mt-2.5 sm:mt-5 text-sm sm:text-lg leading-relaxed text-[#F6F3EE]/85 max-w-[48ch]">
-            Handcrafted artisan chocolate jars freshly made in small batches with pure cocoa butter.
+      {/* Editorial Copy */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6 pt-48 pb-10 sm:pt-56 sm:pb-12 md:py-20 lg:py-24">
+        <div className="max-w-xl lg:max-w-2xl mx-auto md:mx-0 text-center md:text-left">
+          <p
+            data-hero-line
+            className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#DCE7F2] md:text-[#183A63]"
+          >
+            {hero.eyebrow}
           </p>
 
-          {/* Price Line */}
-          <div className="mt-4 sm:mt-7 flex items-baseline gap-2">
-            <span className="font-price text-2xl sm:text-3xl md:text-4xl font-medium text-[#C8A04A]">
-              {formatINR(price)}
+          <h1 className="font-display mt-3 sm:mt-4 text-[2.5rem] sm:text-[3.75rem] lg:text-[5.25rem] font-semibold leading-[1.02] tracking-[-0.035em] text-[#FFFFFF] md:text-[#101114]">
+            <span data-hero-line className="block">
+              Life is better
             </span>
-            <span className="text-sm sm:text-base font-normal text-[#F6F3EE]/70">
-              · {weight} jar
+            <span data-hero-line className="block">
+              with a little
             </span>
-          </div>
-
-          {/* Primary CTA Button (Full width on mobile, min 48px tap target) */}
-          <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-            <Button
-              asChild
-              variant="gold"
-              size="lg"
-              className="w-full sm:w-auto text-[#12163A] font-medium min-h-[48px] px-8 shadow-md"
+            <span
+              data-hero-line
+              className="font-editorial italic font-medium text-[#F5F0E8] md:text-[#542D29] block mt-0.5 sm:mt-1"
             >
-              <a
-                href={site.catalogUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Order on WhatsApp</span>
-              </a>
-            </Button>
+              chocolate.
+            </span>
+          </h1>
+
+          <p
+            data-hero-line
+            className="mt-3.5 sm:mt-6 mx-auto md:mx-0 max-w-[38ch] text-[15px] sm:text-lg leading-relaxed text-[#F5F0E8]/85 md:text-[#542D29]"
+          >
+            {hero.body}
+          </p>
+
+          <div
+            data-hero-line
+            className="mt-6 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4"
+          >
+            <MeltingChocolateButton
+              href={hero.primaryCta.href}
+              label={hero.primaryCta.label}
+            />
             <Button
               asChild
               variant="outlineLight"
               size="lg"
-              className="w-full sm:w-auto min-h-[48px] px-6 text-sm"
+              className="w-full sm:w-auto min-h-[50px] px-7 text-xs sm:text-sm font-semibold tracking-wider md:hidden"
             >
-              <a href="#flavours">Explore flavours</a>
+              <Link href={hero.secondaryCta.href}>
+                {hero.secondaryCta.label}
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outlineCocoa"
+              size="lg"
+              className="hidden md:inline-flex w-auto min-h-[50px] px-7 text-sm font-semibold tracking-wider bg-[#F5F0E8]/75 backdrop-blur-xs mb-2"
+            >
+              <Link href={hero.secondaryCta.href}>
+                {hero.secondaryCta.label}
+              </Link>
             </Button>
           </div>
 
-          {/* Quiet Inline Note */}
-          <p className="mt-6 sm:mt-8 text-xs sm:text-sm text-[#F6F3EE]/60 font-medium tracking-wide">
-            100% vegetarian · No preservatives · Made in small batches
+          <p
+            data-hero-line
+            className="mt-5 sm:mt-7 text-[11px] sm:text-xs font-medium tracking-wide text-[#F5F0E8]/65 md:text-[#542D29]/80"
+          >
+            500g Glass Jars · Pure Cocoa Butter · 100% Vegetarian · Small-Batch India
           </p>
         </div>
       </div>

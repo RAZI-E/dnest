@@ -1,19 +1,26 @@
 import type { Metadata } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import Script from "next/script";
+import { DM_Sans, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/seo/json-ld";
+import { CartProvider } from "@/components/cart-provider";
 
-const fraunces = Fraunces({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-dm-sans",
   display: "swap",
-  axes: ["opsz"],
 });
 
-const instrumentSans = Instrument_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -76,10 +83,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${instrumentSans.variable} antialiased scroll-smooth`}>
-      <body className="flex min-h-screen flex-col bg-[#F6F3EE] text-[#3B2218] font-sans">
+    <html
+      lang="en"
+      className={`${dmSans.variable} ${inter.variable} ${playfairDisplay.variable} antialiased scroll-smooth`}
+    >
+      <body className="flex min-h-screen flex-col bg-[#F5F0E8] text-[#101114] font-sans">
         <JsonLd />
-        {children}
+        <CartProvider>{children}</CartProvider>
+        <Script
+          src="https://checkout.razorpay.com/v1/checkout.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

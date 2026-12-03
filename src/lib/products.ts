@@ -34,9 +34,9 @@ export const products: Product[] = [
     image: "/images/peanut.png",
     price: 349,
     mrp: 349,
-    accent: "#B9772E",
-    accentBg: "#FBF5EE",
-    tint: "#B9772E",
+    accent: "#542D29",
+    accentBg: "#FFFFFF",
+    tint: "#F5F0E8",
   },
   {
     slug: "gulkand-chocolate",
@@ -50,9 +50,9 @@ export const products: Product[] = [
     image: "/images/gulkand.png",
     price: 349,
     mrp: 349,
-    accent: "#B4506A",
-    accentBg: "#FAF0F3",
-    tint: "#B4506A",
+    accent: "#542D29",
+    accentBg: "#F5F0E8",
+    tint: "#FFFFFF",
   },
   {
     slug: "mix-fruit-chocolate",
@@ -66,9 +66,9 @@ export const products: Product[] = [
     image: "/images/mix-fruit.png",
     price: 349,
     mrp: 349,
-    accent: "#7A2E4D",
-    accentBg: "#F8EEF2",
-    tint: "#7A2E4D",
+    accent: "#542D29",
+    accentBg: "#FFFFFF",
+    tint: "#DCE7F2",
   },
 ];
 

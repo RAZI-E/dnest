@@ -1,21 +1,18 @@
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { homepageCopy } from "@/lib/homepage-copy";
 
 export function AnnouncementBar() {
   return (
     <aside
       aria-label="Announcement"
-      className="bg-[#0D102D] text-[#C8A04A] py-2 px-3 sm:px-4 text-center text-xs font-medium tracking-wide border-b border-[#C8A04A]/20"
+      className="bg-[#101114] text-[#F5F0E8] py-2 px-3 sm:px-4 text-center text-xs font-medium tracking-wide border-b border-white/10"
     >
-      <a
-        href={site.catalogUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 hover:text-[#DFBA67] transition-colors truncate max-w-full text-[11px] sm:text-xs"
+      <Link
+        href="/shop"
+        className="animate-hero-text inline-flex items-center justify-center gap-2 hover:text-[#DCE7F2] transition-colors truncate max-w-full text-[11px] sm:text-xs"
       >
-        <span>Handcrafted chocolate jars</span>
-        <span className="opacity-40">·</span>
-        <span>Fresh dispatch across India</span>
-      </a>
+        <span>{homepageCopy.announcementBar}</span>
+      </Link>
     </aside>
   );
 }

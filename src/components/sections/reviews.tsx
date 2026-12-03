@@ -7,36 +7,36 @@ export function Reviews() {
   const [featured, ...others] = reviews;
 
   return (
-    <section id="reviews" className="bg-[#F6F3EE] py-16 sm:py-24 border-b border-[#3B2218]/10">
+    <section id="reviews" className="bg-[#F5F0E8] py-16 sm:py-24 border-b border-[#101114]/10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Heading */}
         <div className="max-w-xl text-left mb-12 sm:mb-16">
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium text-[#12163A] tracking-[-0.02em]">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-[#101114] tracking-[-0.025em]">
             What chocolate lovers say
           </h2>
         </div>
 
-        {/* One Large Featured Quote in Fraunces */}
-        <div className="rounded-2xl border border-[#C8A04A]/30 bg-[#FAF8F5] p-7 sm:p-12 text-left shadow-xs">
+        {/* One Large Featured Quote in Playfair Display on Soft Blue */}
+        <div className="rounded-2xl border border-[#183A63]/15 bg-[#DCE7F2]/45 p-7 sm:p-12 text-left shadow-xs">
           {/* Star Rating */}
           <div className="flex items-center gap-1 mb-6">
             {Array.from({ length: featured.rating ?? 5 }).map((_, i) => (
               <Star
                 key={i}
-                className="h-4 w-4 fill-[#C8A04A] text-[#C8A04A]"
+                className="h-4 w-4 fill-[#183A63] text-[#183A63]"
               />
             ))}
           </div>
 
-          <blockquote className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-[#12163A] leading-[1.2] tracking-[-0.015em] max-w-[42ch]">
+          <blockquote className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-medium text-[#101114] leading-[1.22] tracking-[-0.015em] max-w-[42ch]">
             &ldquo;{featured.text}&rdquo;
           </blockquote>
 
           <div className="mt-7 flex items-center gap-3 text-sm">
-            <span className="font-medium text-[#12163A]">
+            <span className="font-semibold text-[#101114]">
               {featured.name}
             </span>
-            <span className="text-xs text-[#C8A04A] font-medium tracking-wide uppercase">
+            <span className="text-xs text-[#542D29] font-semibold tracking-wide uppercase">
               Verified buyer
             </span>
           </div>
@@ -48,25 +48,25 @@ export function Reviews() {
             {others.map((r) => (
               <div
                 key={r.name}
-                className="w-[82vw] max-w-[320px] sm:w-[320px] shrink-0 snap-start rounded-xl border border-[#3B2218]/10 bg-white/80 p-5 sm:p-6 text-left flex flex-col justify-between shadow-xs"
+                className="w-[82vw] max-w-[320px] sm:w-[320px] shrink-0 snap-start rounded-xl border border-[#101114]/10 bg-[#FFFFFF] p-5 sm:p-6 text-left flex flex-col justify-between shadow-xs"
               >
                 <div>
                   <div className="flex items-center gap-0.5 mb-3">
                     {Array.from({ length: r.rating ?? 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-3.5 w-3.5 fill-[#C8A04A] text-[#C8A04A]"
+                        className="h-3.5 w-3.5 fill-[#183A63] text-[#183A63]"
                       />
                     ))}
                   </div>
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#3B2218]/90">
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-[#101114]/85">
                     &ldquo;{r.text}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3.5 border-t border-[#3B2218]/10 flex items-center justify-between text-xs sm:text-sm">
-                  <span className="font-medium text-[#12163A]">{r.name}</span>
-                  <span className="text-[#C8A04A] font-medium tracking-wide">
+                <div className="mt-4 pt-3.5 border-t border-[#101114]/10 flex items-center justify-between text-xs sm:text-sm">
+                  <span className="font-semibold text-[#101114]">{r.name}</span>
+                  <span className="text-[#542D29] font-medium tracking-wide">
                     Verified buyer
                   </span>
                 </div>

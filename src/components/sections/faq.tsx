@@ -44,20 +44,20 @@ export function FAQ() {
   };
 
   return (
-    <section id="faq" className="bg-[#FAF8F5] py-16 sm:py-24 border-b border-[#3B2218]/10">
+    <section id="faq" className="bg-[#FFFFFF] py-16 sm:py-24 border-b border-[#101114]/10">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         {/* Section Heading */}
         <div className="text-left mb-10 sm:mb-14">
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium text-[#12163A] tracking-[-0.02em] leading-[1.08]">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-[#101114] tracking-[-0.025em] leading-[1.08]">
             Frequently asked questions
           </h2>
-          <p className="mt-3 text-base sm:text-lg text-[#3B2218]/80 leading-relaxed">
+          <p className="mt-3 text-base sm:text-lg text-[#542D29] leading-relaxed">
             Everything you need to know about our ingredients, ordering, and delivery.
           </p>
         </div>
 
         {/* Accordion with Simple Dividers Instead of Boxed Items */}
-        <div className="divide-y divide-[#3B2218]/15 border-y border-[#3B2218]/15">
+        <div className="divide-y divide-[#101114]/12 border-y border-[#101114]/12">
           {faqs.map((faq, i) => {
             const isOpen = openIndex === i;
             return (
@@ -66,19 +66,19 @@ export function FAQ() {
                   type="button"
                   onClick={() => toggle(i)}
                   aria-expanded={isOpen}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-4 py-3 sm:py-4 text-left text-base sm:text-lg font-medium text-[#12163A] transition-colors hover:text-[#C8A04A] cursor-pointer"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 py-3 sm:py-4 text-left text-base sm:text-lg font-medium text-[#101114] transition-colors hover:text-[#183A63] cursor-pointer"
                 >
-                  <span className="font-display tracking-[-0.01em]">
+                  <span className="font-display font-semibold tracking-[-0.015em]">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-[#C8A04A] transition-transform duration-200 ${
+                    className={`h-4 w-4 shrink-0 text-[#183A63] transition-transform duration-200 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="pb-5 pt-1 text-sm sm:text-base leading-relaxed text-[#3B2218]/85 max-w-[62ch]">
+                  <div className="pb-5 pt-1 text-sm sm:text-base leading-relaxed text-[#101114]/80 max-w-[62ch]">
                     <p>{faq.answer}</p>
                   </div>
                 )}

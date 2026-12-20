@@ -6,7 +6,6 @@ import { ArrowLeft, Check, MessageCircle } from "lucide-react";
 
 import { SiteShell } from "@/components/site-shell";
 import { AddToCartButton } from "@/components/add-to-cart-button";
-import { RazorpayCheckoutButton } from "@/components/razorpay-checkout-button";
 import { SocialProof } from "@/components/sections/social-proof";
 import { Button } from "@/components/ui/button";
 import { formatINR, products, productUrl } from "@/lib/products";
@@ -110,26 +109,16 @@ export default async function ProductDetailPage({
               </ul>
 
               {/* Actions */}
-              <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
-                <RazorpayCheckoutButton
-                  amountInRupees={product.price}
-                  description={`${product.name} (${product.weight})`}
-                  label={`Buy Now · ${formatINR(product.price)}`}
-                  className="w-full sm:w-auto sm:min-w-[200px]"
-                />
-                <AddToCartButton
-                  slug={product.slug}
-                  variant="outline"
-                  className="w-full sm:w-auto px-7"
-                />
-                <Button asChild variant="outlineCocoa" size="lg" className="w-full sm:w-auto px-6">
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <AddToCartButton slug={product.slug} className="w-full sm:w-auto px-8" />
+                <Button asChild variant="outline" size="lg" className="w-full sm:w-auto px-7">
                   <a
                     href={productUrl(product)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    <span>WhatsApp</span>
+                    <span>Order on WhatsApp</span>
                   </a>
                 </Button>
               </div>

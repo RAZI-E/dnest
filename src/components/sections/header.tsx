@@ -20,7 +20,6 @@ import { useState, useEffect, useMemo, useRef } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/components/cart-provider";
-import { RazorpayCheckoutButton } from "@/components/razorpay-checkout-button";
 import { homepageCopy } from "@/lib/homepage-copy";
 import { formatINR, products } from "@/lib/products";
 import { site } from "@/lib/site";
@@ -40,7 +39,6 @@ export function Header() {
     setIsCartOpen,
     updateQuantity,
     removeItem,
-    clearCart,
     totalItems,
     subtotal,
     getProduct,
@@ -658,15 +656,9 @@ export function Header() {
                   </span>
                 </div>
                 <p className="text-xs text-[#542D29]/80">
-                  Pay securely online with UPI, Cards, or Net Banking, or confirm directly on WhatsApp.
+                  Order is confirmed personally on WhatsApp. Payment via UPI, GPay, PhonePe, or Net Banking.
                 </p>
-                <RazorpayCheckoutButton
-                  amountInRupees={subtotal}
-                  description={`D'nest Chocolates (${totalItems} ${totalItems === 1 ? "jar" : "jars"})`}
-                  label={`Pay ${formatINR(subtotal)} Online`}
-                  onSuccess={() => clearCart()}
-                />
-                <Button asChild variant="outline" size="lg" className="w-full">
+                <Button asChild variant="navy" size="lg" className="w-full">
                   <a
                     href={whatsappCheckoutUrl}
                     target="_blank"

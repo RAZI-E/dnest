@@ -1,6 +1,7 @@
 # D’nest website
 
 Next.js (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui-style components.
+WEBSITE DONE
 
 ## Run
 
